@@ -1,0 +1,47 @@
+import {
+  FaAngular,
+  FaBootstrap,
+  FaCss3Alt,
+  FaDocker,
+  FaFigma,
+  FaGithub,
+  FaHtml5,
+  FaJava,
+  FaJs,
+  FaPython,
+  FaReact,
+} from 'react-icons/fa';
+import {
+  SiIntellijidea,
+  SiMysql,
+  SiPostman,
+  SiPostgresql,
+  SiSpringboot,
+  SiSwagger,
+  SiTailwindcss,
+  SiTrello,
+} from 'react-icons/si';
+import { VscVscode } from 'react-icons/vsc';
+
+export const ICONS = {
+  html5: FaHtml5,
+  css3: FaCss3Alt,
+  tailwind: SiTailwindcss,
+  javascript: FaJs,
+  bootstrap: FaBootstrap,
+  react: FaReact,
+  angular: FaAngular,
+  java: FaJava,
+  springboot: SiSpringboot,
+  swagger: SiSwagger,
+  python: FaPython,
+  postgresql: SiPostgresql,
+  mysql: SiMysql,
+  docker: FaDocker,
+  postman: SiPostman,
+  trello: SiTrello,
+  github: FaGithub,
+  figma: FaFigma,
+  vscode: VscVscode,
+  intellij: SiIntellijidea,
+};

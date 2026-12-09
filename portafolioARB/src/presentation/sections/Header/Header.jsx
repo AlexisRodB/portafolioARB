@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { FiArrowRight, FiMenu, FiX } from 'react-icons/fi';
+import { useStage } from '@/presentation/animations/stageStore';
 import { useScrollSpy } from '@/presentation/hooks/useScrollSpy';
 import './Header.css';
 
@@ -9,7 +10,9 @@ const SECTION_IDS = SECTION_ORDER;
 
 function Header() {
   const [open, setOpen] = useState(false);
-  const activeId = useScrollSpy(SECTION_IDS);
+  const stage = useStage();
+  const scrollSpyId = useScrollSpy(SECTION_IDS);
+  const activeId = stage?.isStageEnabled ? stage.activeSectionId : scrollSpyId;
   const closeMenu = () => setOpen(false);
 
   return (

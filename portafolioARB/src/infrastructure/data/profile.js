@@ -44,4 +44,15 @@ export const profile = {
       { label: 'GitHub', icon: 'github', url: 'https://github.com/AlexisRodB' },
     ],
   },
+  contact: {
+    index: '06 / CONTACTO',
+    eyebrow: 'Hablemos',
+    title: '¿Tienes una idea en mente?',
+    description:
+      'Cuéntame un poco sobre tu proyecto o propuesta. Me pondré en contacto contigo pronto.',
+    email: 'alecraftyt291@gmail.com',
+    emailSubject: 'Mensaje desde mi portafolio',
+    formNote: 'Al continuar, se abrirá Gmail con el mensaje preparado para que lo envíes.',
+    socialsTitle: 'También puedes encontrarme en',
+  },
 };

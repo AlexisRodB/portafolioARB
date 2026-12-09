@@ -1,0 +1,30 @@
+html.is-stage-active,
+html.is-stage-active body {
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+.stage-viewport {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  background: #050818;
+}
+
+.stage-viewport > section {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-width: none;
+  will-change: transform, opacity, filter;
+}
+
+.stage-viewport > section::-webkit-scrollbar {
+  display: none;
+}
