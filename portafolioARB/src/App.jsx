@@ -1,25 +1,41 @@
-import { SECTION_ORDER } from '@/config/navigation';
-import { Header, Hero } from '@/presentation/sections';
+import { StageProvider } from '@/presentation/animations/StageContext';
+import { useStage } from '@/presentation/animations/stageStore';
+import {
+  About,
+  Contact,
+  Experience,
+  Header,
+  Hero,
+  Projects,
+  TechStack,
+  WhyMe,
+} from '@/presentation/sections';
 
-function App() {
+function PortfolioStage() {
+  const stage = useStage();
+  const isStageEnabled = stage?.isStageEnabled ?? false;
+
   return (
     <>
       <Header />
-      <main>
+      <main className={isStageEnabled ? 'stage-viewport' : undefined}>
         <Hero />
-        {/* Relleno temporal*/}
-        {SECTION_ORDER.slice(1).map((id) => (
-          <section
-            key={id}
-            id={id}
-            className="container"
-            style={{ minHeight: '100vh', paddingTop: 'calc(var(--header-height) + 2rem)' }}
-          >
-            <h2>{id}</h2>
-          </section>
-        ))}
+        <About />
+        <TechStack />
+        <WhyMe />
+        <Experience />
+        <Projects />
+        <Contact />
       </main>
     </>
+  );
+}
+
+function App() {
+  return (
+    <StageProvider>
+      <PortfolioStage />
+    </StageProvider>
   );
 }
 

@@ -9,7 +9,9 @@ export function useScrollSpy(ids, offset = 120) {
       let current = ids[0];
       for (const id of ids) {
         const element = document.getElementById(id);
-        if (element && element.offsetTop <= position) current = id;
+        if (!element) continue;
+        const top = element.getBoundingClientRect().top + window.scrollY;
+        if (top <= position) current = id;
       }
       setActiveId(current);
     };

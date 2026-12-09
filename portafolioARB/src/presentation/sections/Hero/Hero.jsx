@@ -1,7 +1,9 @@
 import { useRef } from 'react';
 import { FiArrowRight, FiChevronRight } from 'react-icons/fi';
 import { getProfile } from '@/config/container';
-import { useHeroReveal } from '@/presentation/animations/useHeroReveal';
+import { playHeroEntrance, useHeroReveal } from '@/presentation/animations/useHeroReveal';
+import { useStageSection } from '@/presentation/animations/useStageSection';
+import ScrollCue from '@/presentation/components/ScrollCue';
 import './Hero.css';
 
 const { hero } = getProfile();
@@ -10,6 +12,11 @@ function Hero() {
   const sectionRef = useRef(null);
   const year = new Date().getFullYear();
   useHeroReveal(sectionRef);
+  useStageSection('inicio', sectionRef, null, {
+    onEnter: (tl, at, _direction, { section }) => {
+      playHeroEntrance(tl, section, at);
+    },
+  });
 
   return (
     <section id="inicio" className="hero" ref={sectionRef}>
@@ -59,10 +66,7 @@ function Hero() {
         </div>
       </div>
 
-      <a href="#sobre-mi" className="hero__scroll" aria-label="Ir a la siguiente sección">
-        <span>Scroll para explorar</span>
-        <span className="hero__scroll-line" aria-hidden="true" />
-      </a>
+      <ScrollCue label="Desliza para explorar" />
     </section>
   );
 }
